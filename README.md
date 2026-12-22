@@ -6,53 +6,47 @@ exactament el que es publica.
 
 ---
 
-## Com actualitzar-la (el flux recomanat)
+## Com actualitzar-la
 
-La idea és no tornar a pujar fitxers mai més. El repositori de GitHub és
-l'original; Cloudflare Pages el publica sol cada vegada que hi deses un canvi.
+La configuració ja està feta: el repositori `xrocamaza/web` a GitHub és
+l'original, i Cloudflare el publica sol cada vegada que hi arriba un canvi.
+No cal tornar a pujar fitxers mai més.
 
-### Configuració, una sola vegada
+### Opció 1 — un canvi petit de text, des de qualsevol lloc
 
-1. **Crea el repositori a GitHub.** A <https://github.com/new>, nom `web`,
-   públic, i *sense* README ni .gitignore (ja n'hi ha un aquí).
-
-2. **Puja aquesta carpeta.** Des del Terminal, dins d'aquesta carpeta:
-
-   ```sh
-   git init -b main
-   git add .
-   git commit -m "Web nova"
-   git remote add origin https://github.com/EL-TEU-USUARI/web.git
-   git push -u origin main
-   ```
-
-   Si prefereixes no tocar el Terminal: instal·la **GitHub Desktop**, fes
-   *File → Add local repository*, tria aquesta carpeta i prem *Publish*.
-
-3. **Connecta Cloudflare Pages al repositori.** Al tauler de Cloudflare:
-   *Workers & Pages → Create → Pages → Connect to Git*, tria el repositori i deixa:
-
-   | Camp | Valor |
-   | --- | --- |
-   | Framework preset | None |
-   | Build command | *(buit)* |
-   | Build output directory | `/` |
-
-4. **Mou-hi el domini.** A *Custom domains* del projecte nou, afegeix-hi
-   `xavierrocamaza.org` i `www.xavierrocamaza.org`, i treu-los del projecte
-   antic de pujada manual.
-
-### A partir d'aquí, cada canvi
-
-1. Obre el fitxer a github.com (per exemple `publications.html`).
+1. Obre el fitxer a <https://github.com/xrocamaza/web> (per exemple `talks.html`).
 2. Clica el llapis ✏️ a dalt a la dreta.
-3. Edita el text i prem **Commit changes**.
-4. Al cap d'uns 30 segons la web està actualitzada.
+3. Edita i prem **Commit changes**.
 
-Res de descarregar, res de tornar a pujar. Si vols treballar en local, edita
-els fitxers d'aquesta carpeta i fes `git add . && git commit -m "..." && git push`.
+Al cap d'uns 30 segons ja és a xavierrocamaza.org. No cal ni tenir el Mac a mà.
 
----
+### Opció 2 — des del Mac, amb fitxers nous
+
+Edita el que vulguis en aquesta carpeta (HTML, PDF nous a `doc/`…) i després:
+
+```sh
+cd ~/physics/web_infn_20261221/web-nova
+./publica.sh "afegida la xerrada de Sevilla"
+```
+
+El missatge és opcional; sense ell en posa un amb la data. L'script:
+
+- es baixa el que hagis editat a github.com, per no trepitjar-ho;
+- comprova que cap fitxer passi de 25 MiB, que és el límit de Cloudflare;
+- comprova que cap enllaç apunti a un PDF que no existeix (l'errada típica
+  quan copies un bloc i canvies el nom del fitxer);
+- et mostra què canviarà i t'ho fa confirmar abans de publicar.
+
+Si una de les comprovacions et para i saps què fas, `./publica.sh --force "..."`.
+
+Si has editat **el mateix fitxer** aquí i a github.com, l'script s'atura i
+t'explica com resoldre-ho. El teu canvi queda desat en un commit; no es perd.
+
+### Si prefereixes fer-ho a mà
+
+```sh
+git add -A && git commit -m "el que sigui" && git pull --rebase && git push
+```
 
 ## Afegir coses
 
@@ -99,6 +93,7 @@ experience.html         càrrecs, habilitacions, revisions
 awards.html             premis i beques
 em-problems-2014-2015.html   arxiu de problemes d'Elettromagnetismo
 code/code.html          codi HFBCS+QRPA
+publica.sh              publica els canvis (vegeu més amunt)
 
 assets/style.css        tot l'estil del web (un sol fitxer)
 assets/site.js          el cercador de les llistes i el botó clar/fosc
