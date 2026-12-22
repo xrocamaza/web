@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+._*
+
+# emacs / editor backups
+*~
+*.bak
+*.orig
+*.html#
+\#*#
+
+# còpies i materials que no es publiquen
+_old/
+*.zip
+*.tgz.bak
